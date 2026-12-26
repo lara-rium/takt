@@ -48,9 +48,9 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 ## Core Features
 
 - **Connection:** Bluetooth only. Paired once per laptop in the laptop's Bluetooth settings. On the tablet, takt shows its own pairing screen and needs no tap. One pairing covers both slides and PDF transfer.
-- **Slides:** The tablet acts as a Bluetooth keyboard (`BluetoothHidDevice`, Android 9+). It never knows the current slide. The tablet runs the required Bluetooth service, but sending keys is not yet tested.
+- **Slides:** The tablet acts as a Bluetooth keyboard (`BluetoothHidDevice`, Android 9+). It never knows the current slide. Verified on the device with a Mac.
 - **Notes:** A PDF the user picks on their laptop, stored on the tablet. Never synced to slides; the user scrolls manually.
-- **PDF transfer:** A website sends the PDF to the tablet app over Bluetooth serial (Web Serial, Chrome and Edge). Safari has no Bluetooth access, so the site asks the user to switch browser. A small Mac app using the same connection may come later. Not yet verified on the device, including while connected as a keyboard.
+- **PDF transfer:** A website sends the PDF to the tablet app over Bluetooth serial (Web Serial, Chrome and Edge). Safari has no Bluetooth access, so the site asks the user to switch browser. A small Mac app using the same connection may come later. Verified on the device with Chrome on a Mac, including while connected as a keyboard. Must be ready for very low speeds, like 15 KB/s.
 
 ## Code
 
