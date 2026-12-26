@@ -9,6 +9,14 @@ Presentation remote control with an integrated screen for viewing speaker notes.
 - **Removed components:** Cameras, speaker, touch glass (digitizer).
 - **Laser pointer:** Standalone slim laser pointer mounted inside the case. Its button is purely physical and has no software or electrical integration with the tablet.
 
+### Device Facts
+
+- **Android version:** 10 (API 29), low-RAM build.
+- **Bootloader:** Unlocked. The `lk` partition is patched to skip the "Orange State" boot warning.
+- **CPU:** MediaTek MT8167, 32-bit only (`armeabi-v7a`).
+- **RAM:** 2 GB.
+- **Screen:** 600x1024 at 160 dpi, natively portrait. The case holds it in portrait.
+
 ### Software-Visible Inputs
 
 Only 3 hardware buttons exist, physically actuating the tablet's stock button pads:
@@ -35,12 +43,12 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 - **No touch input:** Touch glass is removed. Every interaction, navigation path, and recovery/UI state must work exclusively via the 3 physical buttons.
 - **ADB:** For development only. No user flow may depend on it.
 - **No audio output / camera:** Speaker and cameras are physically absent; do not rely on sound cues or camera APIs.
-- **Root:** Planned, not done yet. Do not assume root access.
+- **Root:** Done with Magisk 31.1, for replacing the boot visuals and the pairing prompt. Magisk never asks for root access; grant it per app in its Superuser tab.
 
 ## Core Features
 
-- **Connection:** Bluetooth only. Paired once per laptop in the system Bluetooth settings.
-- **Slides:** The tablet acts as a Bluetooth keyboard (`BluetoothHidDevice`, Android 9+). It never knows the current slide. Not yet verified on the device.
+- **Connection:** Bluetooth only. Paired once per laptop in the laptop's Bluetooth settings. On the tablet, takt shows its own pairing screen and needs no tap. One pairing covers both slides and PDF transfer.
+- **Slides:** The tablet acts as a Bluetooth keyboard (`BluetoothHidDevice`, Android 9+). It never knows the current slide. The tablet runs the required Bluetooth service, but sending keys is not yet tested.
 - **Notes:** A PDF the user picks on their laptop, stored on the tablet. Never synced to slides; the user scrolls manually.
 - **PDF transfer:** A website sends the PDF to the tablet app over Bluetooth serial (Web Serial, Chrome and Edge). Safari has no Bluetooth access, so the site asks the user to switch browser. A small Mac app using the same connection may come later. Not yet verified on the device, including while connected as a keyboard.
 
@@ -48,6 +56,5 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 
 Do not assume answers to these; ask.
 
-- **Device facts:** Android version, bootloader lock state, RAM, screen orientation, screen resolution.
 - **Failure states:** What the screen shows when the connection drops, the app crashes or the battery is low.
 - **Power / Lock button:** Its press and hold actions.
