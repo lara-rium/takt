@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit *)",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-android.sh",
+            "timeout": 600
+          },
+          {
+            "type": "agent",
+            "if": "Bash(git commit *)",
+            "prompt": "Claude is about to run this git commit: $ARGUMENTS\n\nRead everything it would commit, including new files that are not staged yet. Skip generated files, such as the Gradle wrapper. Do not edit anything.\n\nBlock the commit if any of these is true:\n1. An added line has a comment. Allow it only if the user said in the transcript at transcript_path that this comment can stay or it serves another function like lint suppression.\n2. There is dead code, a leftover or a change that nobody asked for.\n3. The change makes something in AGENTS.md wrong.\n\nIn the reason, list every problem with its file and line. For comments, tell Claude to show the list to the user and wait, and never to delete the comments itself.",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

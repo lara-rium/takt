@@ -52,6 +52,10 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 - **Notes:** A PDF the user picks on their laptop, stored on the tablet. Never synced to slides; the user scrolls manually.
 - **PDF transfer:** A website sends the PDF to the tablet app over Bluetooth serial (Web Serial, Chrome and Edge). Safari has no Bluetooth access, so the site asks the user to switch browser. A small Mac app using the same connection may come later. Not yet verified on the device, including while connected as a keyboard.
 
+## Code
+
+- Explain non-trivial Android code in comments.
+
 ## Open Questions
 
 Do not assume answers to these; ask.

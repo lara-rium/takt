@@ -1,0 +1,48 @@
+comments:
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+  UndocumentedPublicProperty:
+    active: false
+ktlint:
+  ArgumentListWrapping:
+    active: false
+  ChainMethodContinuation:
+    active: false
+  ClassSignature:
+    active: false
+  EnumWrapping:
+    active: false
+  ExpressionOperandWrapping:
+    active: false
+  FunctionName:
+    active: false
+  FunctionSignature:
+    active: false
+  Indentation:
+    active: false
+  SpacingAroundParens:
+    active: false
+  StringTemplateIndent:
+    active: false
+  TrailingCommaOnCallSite:
+    useTrailingCommaOnCallSite: false
+  TrailingCommaOnDeclarationSite:
+    useTrailingCommaOnDeclarationSite: false
+  Wrapping:
+    active: false
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+potential-bugs:
+  IgnoredReturnValue:
+    restrictToConfig: false
+standard-library:
+  MultilineRawStringIndentation:
+    indentSize: 2
+style:
+  MaxLineLength:
+    maxLineLength: 100
+  UnnecessaryParentheses:
+    allowForUnclearPrecedence: true
