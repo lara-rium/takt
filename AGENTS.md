@@ -52,13 +52,7 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 - **Notes:** A PDF the user picks on their laptop, stored on the tablet. Never synced to slides; the user scrolls manually.
 - **PDF transfer:** A website sends the PDF to the tablet app over Bluetooth serial (Web Serial, Chrome and Edge). Safari has no Bluetooth access, so the site asks the user to switch browser. A small Mac app using the same connection may come later. Verified on the device with Chrome on a Mac, including while connected as a keyboard. Must be ready for very low speeds, like 15 KB/s.
 
-## Code
-
-- Comment every line of Android code, except imports and closing brackets. Write for a developer who does not know Android or Kotlin. If a line needs no explanation, leave its comment empty.
-
 ## Open Questions
-
-Do not assume answers to these; ask.
 
 - **Failure states:** What the screen shows when the connection drops, the app crashes or the battery is low.
 - **Power / Lock button:** Its press and hold actions.
