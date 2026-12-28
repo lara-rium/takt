@@ -44,6 +44,7 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 - **ADB:** For development only. No user flow may depend on it.
 - **No audio output / camera:** Speaker and cameras are physically absent; do not rely on sound cues or camera APIs.
 - **Root:** Done with Magisk 31.1. Magisk never asks for root access; grant it per app in its Superuser tab.
+- **Tablet changes:** Changing the tablet itself is fine, even when the change is not visible from the repo.
 
 ## Core Features
 
