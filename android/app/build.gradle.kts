@@ -10,7 +10,7 @@ plugins {
 android {
   buildFeatures { compose = true }
 
-  compileSdk = 37
+  compileSdk { version = release(37) { minorApiLevel = 2 } }
 
   defaultConfig {
     applicationId = "com.takt"
@@ -36,6 +36,9 @@ dependencies {
   detektPlugins(libs.compose.rules)
   detektPlugins(libs.detekt.ktlint)
   implementation(libs.androidx.activity.compose)
+  implementation(libs.androidx.compose.foundation.layout)
+  implementation(libs.androidx.pdf.compose)
+  implementation(libs.androidx.pdf.document.service)
   lintChecks(libs.security.lints)
   lintChecks(libs.slack.lints)
 }
