@@ -54,7 +54,7 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 
 ## Code
 
-- Explain non-trivial Android code in comments.
+- Comment every line of Android code, except imports and closing brackets. Write for a developer who does not know Android or Kotlin. If a line needs no explanation, leave its comment empty.
 
 ## Open Questions
 
