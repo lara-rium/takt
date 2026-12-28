@@ -43,7 +43,7 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 - **No touch input:** Touch glass is removed. Every interaction, navigation path, and recovery/UI state must work exclusively via the 3 physical buttons.
 - **ADB:** For development only. No user flow may depend on it.
 - **No audio output / camera:** Speaker and cameras are physically absent; do not rely on sound cues or camera APIs.
-- **Root:** Done with Magisk 31.1, for replacing the boot visuals and the pairing prompt. Magisk never asks for root access; grant it per app in its Superuser tab.
+- **Root:** Done with Magisk 31.1. Magisk never asks for root access; grant it per app in its Superuser tab.
 
 ## Core Features
 
