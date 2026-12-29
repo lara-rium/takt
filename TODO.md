@@ -8,12 +8,6 @@ Three lists, worked through in this order. Delete a task once its check passes o
 
 **Check:** `adb shell reboot -p` goes from takt to black with no Android dialog.
 
-### Hide the PDF page badge
-
-The PDF viewer shows a page number badge while the notes scroll.
-
-**Check:** Hold a volume button to scroll the notes. No badge shows.
-
 ### Remove the boot menus
 
 Power and volume up opens a boot menu or recovery. Find which key opens the "Select Boot Mode" text menu and patch the text out of `lk`, as was done for the Orange State warning.

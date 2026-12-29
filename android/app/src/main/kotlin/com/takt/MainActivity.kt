@@ -1,5 +1,6 @@
 package com.takt
 
+import android.R.color
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
@@ -20,6 +21,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.pdf.ExperimentalPdfApi
 import androidx.pdf.PdfDocument
 import androidx.pdf.SandboxedPdfLoader
+import androidx.pdf.compose.FastScrollConfiguration
 import androidx.pdf.compose.PdfViewer
 import androidx.pdf.compose.PdfViewerState
 import androidx.pdf.compose.rememberPdfViewerState
@@ -44,7 +46,12 @@ class MainActivity : ComponentActivity() {
       val viewerState = rememberPdfViewerState()
       LaunchedEffect(scrollSpeed) { scrollWhileHeld(viewerState) }
 
-      PdfViewer(document, viewerState)
+      PdfViewer(
+        document,
+        viewerState,
+        fastScrollConfig =
+          FastScrollConfiguration.withDrawableIdsAndDp(
+            fastScrollVerticalThumbDrawableRes = color.transparent))
     }
   }
 
