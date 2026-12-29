@@ -9,12 +9,6 @@ Three lists, worked through in this order. Delete a task once its check passes o
 
 ## Before the prototype
 
-### Replace the pairing dialog
-
-Settings shows Android's own pairing dialog. takt should answer the pairing request itself and stop the ordered broadcast, so that Settings never sees it.
-
-**Check:** A new laptop pairs with no Android dialog.
-
 ### Remove Settings
 
 Do this after the pairing dialog is replaced. Hide `/product/priv-app/MtkSettings` in the debloat module.
