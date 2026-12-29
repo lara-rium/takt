@@ -1,0 +1,9 @@
+{
+  "lsp": {
+    "kotlin-lsp": {
+      "initialization_options": {
+        "projects": [{ "type": "gradle", "path": "android/build.gradle.kts" }],
+      },
+    },
+  },
+}
