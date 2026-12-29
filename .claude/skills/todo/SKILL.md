@@ -109,6 +109,10 @@ Measure each change alone and drop it if it does not help.
 6. **Battery:** Measure hours at full brightness, in standby with the laptop connected, and in standby without it. Then pick brightness steps.
 7. **Clock:** It resets when the battery dies. Make sure takt never depends on the date.
 
+### Replace micro USB with USB-C
+
+Check if it's doable.
+
 ## Production
 
 Only at the very end, since several of these steps make development harder. Do them in this order.
