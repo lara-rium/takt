@@ -12,7 +12,7 @@ Presentation remote control with an integrated screen for viewing speaker notes.
 ### Device Facts
 
 - **Android version:** 10 (API 29), low-RAM build.
-- **Bootloader:** Unlocked. The `lk` partition is patched to skip the "Orange State" boot warning.
+- **Bootloader:** Unlocked. The `lk` and `lk2` partitions are patched to skip the "Orange State" boot warning and to ignore the buttons that open the boot menu, recovery and factory mode.
 - **CPU:** MediaTek MT8167, 32-bit only (`armeabi-v7a`).
 - **RAM:** 2 GB.
 - **Screen:** 600x1024 at 160 dpi, natively portrait. The case holds it in portrait.

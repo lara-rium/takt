@@ -4,12 +4,6 @@ Three lists, worked through in this order. Delete a task once its check passes o
 
 ## Before the prototype
 
-### Remove the boot menus
-
-Power and volume up opens a boot menu or recovery. Find which key opens the "Select Boot Mode" text menu and patch the text out of `lk`, as was done for the Orange State warning.
-
-**Check:** No button combination at power on shows text.
-
 ### Try holding volume down during boot
 
 For Lara. `safe_boot_disallowed=1` should block Android's safe mode. The same hold also makes Magisk turn all modules off, so turn them on again afterwards.
