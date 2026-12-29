@@ -1,14 +1,6 @@
 # Todo
 
-Three lists, worked through in this order. Delete a task once its check passes on the tablet.
-
-## Before the prototype
-
-### Test what a laptop sees over USB
-
-With USB debugging off, plug the tablet into a laptop.
-
-**Check:** The laptop shows nothing or a charger, never "Alfa7LM" or a storage device. If it does, blank the USB name strings.
+Two lists, worked through in this order. Delete a task once its check passes on the tablet.
 
 ## After the prototype
 
@@ -130,27 +122,3 @@ Booting after two failed boots in a row, makes Magisk turn off all modules. They
 Finish all other testing first. Safe mode is what recovers the tablet from a broken module.
 
 **Check:** Boot after two failed boots in a row. takt starts, and all modules are still on.
-
-### Remove root access from ADB
-
-Run `adb shell`, then:
-
-```bash
-su -c 'magisk --sqlite "UPDATE policies SET policy=1 WHERE uid=2000"'
-```
-
-**Check:** After a reboot, `adb shell su -c id` is denied.
-
-### Remove the Shell app and the USB features
-
-In the debloat module, hide `/system/priv-app/Shell`, undeclare the USB host and accessory features, and remove the ADB key. Do it together with the next step.
-
-### Turn off USB debugging
-
-Finish everything else first. Without touch, there is no easy way to turn it back on.
-
-```bash
-adb shell settings put global adb_enabled 0
-```
-
-**Check:** After a reboot, `adb devices` does not list the tablet.

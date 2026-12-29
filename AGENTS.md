@@ -13,6 +13,8 @@ Presentation remote control with an integrated screen for viewing speaker notes.
 
 - **Android version:** 10 (API 29), low-RAM build.
 - **Bootloader:** Unlocked. The `lk` and `lk2` partitions are patched to skip the "Orange State" boot warning and to ignore the buttons that open the boot menu, recovery and factory mode.
+
+- **USB:** Shows up as "takt" with the vendor id `F055` as a serial device or an empty HID device. mtkclient needs a local patch to know the new id.
 - **CPU:** MediaTek MT8167, 32-bit only (`armeabi-v7a`).
 - **RAM:** 2 GB.
 - **Screen:** 600x1024 at 160 dpi, natively portrait. The case holds it in portrait.
@@ -21,11 +23,11 @@ Presentation remote control with an integrated screen for viewing speaker notes.
 
 Only 3 hardware buttons exist, physically actuating the tablet's stock button pads:
 
-| Stock Pad | Press | Hold |
-| --- | --- | --- |
-| Power / Lock | Screen on or off | Nothing |
-| Volume Up | Previous slide | Scroll notes up |
-| Volume Down | Next slide | Scroll notes down |
+| Stock Pad    | Press            | Hold              |
+| ------------ | ---------------- | ----------------- |
+| Power / Lock | Screen on or off | Nothing           |
+| Volume Up    | Previous slide   | Scroll notes up   |
+| Volume Down  | Next slide       | Scroll notes down |
 
 - A press fires on release, so that a hold never changes the slide.
 - Holding Power / Lock while the screen is off still turns it on, since Android reacts to the press.
@@ -42,7 +44,7 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
   - Status and navigation bars
   - System notifications and popups
 - **No touch input:** Touch glass is removed. Every interaction, navigation path, and recovery/UI state must work exclusively via the 3 physical buttons.
-- **ADB:** For development only. No user flow may depend on it.
+- **ADB:** For development only. No user flow may depend on it. Hidden after every restart. Plug the tablet in and run `~/Projects/takt-firmware-backup/usb-unlock/unlock.sh`.
 - **No audio output / camera:** Speaker and cameras are physically absent; do not rely on sound cues or camera APIs.
 - **Root:** Done with Magisk 31.1. Magisk never asks for root access; grant it per app in its Superuser tab.
 - **Debloat module:** A Magisk module removes most of Android and holds takt as a system app.
