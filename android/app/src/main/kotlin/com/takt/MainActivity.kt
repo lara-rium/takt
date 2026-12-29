@@ -23,6 +23,7 @@ import androidx.pdf.SandboxedPdfLoader
 import androidx.pdf.compose.PdfViewer
 import androidx.pdf.compose.PdfViewerState
 import androidx.pdf.compose.rememberPdfViewerState
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -49,7 +50,7 @@ class MainActivity : ComponentActivity() {
 
   private suspend fun runSlideKeyboard() {
     lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-      while (!slideKeyboard.isBluetoothOn) delay(POLL_MILLISECONDS)
+      while (!slideKeyboard.isBluetoothOn) delay(POLL_INTERVAL)
 
       slideKeyboard.start()
       try {
@@ -61,11 +62,10 @@ class MainActivity : ComponentActivity() {
   }
 
   @Composable
-  @OptIn(ExperimentalPdfApi::class)
   private fun loadNotes() =
     produceState<PdfDocument?>(null) {
       while (Environment.getExternalStorageState() != Environment.MEDIA_MOUNTED) {
-        delay(POLL_MILLISECONDS)
+        delay(POLL_INTERVAL)
       }
 
       val notes = Uri.withAppendedPath(Uri.fromFile(getExternalFilesDir(null)), "notes.pdf")
@@ -118,8 +118,8 @@ class MainActivity : ComponentActivity() {
   private companion object {
     const val HOLD_SCROLL_SPEED = 512f
     const val NANOSECONDS_PER_SECOND = 1_000_000_000f
-    const val POLL_MILLISECONDS = 1_000L
 
+    val POLL_INTERVAL = 1.seconds
     val SLIDE_KEYS =
       mapOf(
         KeyEvent.KEYCODE_VOLUME_DOWN to SlideKeyboard.RIGHT_ARROW,

@@ -20,6 +20,8 @@ ktlint:
     active: false
   FunctionSignature:
     active: false
+  ImportOrdering:
+    active: false
   Indentation:
     active: false
   SpacingAroundParens:
