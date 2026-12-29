@@ -23,12 +23,13 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 
 | Stock Pad | Press | Hold |
 | --- | --- | --- |
-| Power / Lock | Undecided | Undecided |
+| Power / Lock | Screen on or off | Nothing |
 | Volume Up | Previous slide | Scroll notes up |
 | Volume Down | Next slide | Scroll notes down |
 
 - A press fires on release, so that a hold never changes the slide.
-- Remapping Power / Lock probably needs root. A long hold may force a reboot in hardware, which software cannot prevent. Not yet tested.
+- Holding Power / Lock while the screen is off still turns it on, since Android reacts to the press.
+- A very long hold of Power / Lock forces a reboot in hardware.
 
 ## Software & UX Constraints
 
@@ -44,6 +45,8 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 - **ADB:** For development only. No user flow may depend on it.
 - **No audio output / camera:** Speaker and cameras are physically absent; do not rely on sound cues or camera APIs.
 - **Root:** Done with Magisk 31.1. Magisk never asks for root access; grant it per app in its Superuser tab.
+- **Debloat module:** A Magisk module removes most of Android and holds takt as a system app.
+- **Installing takt:** An installed build with the same `versionCode` as the module's copy is lost at the next reboot. This is acceptable until production.
 - **Tablet changes:** Changing the tablet itself is fine, even when the change is not visible from the repo.
 
 ## Core Features
@@ -56,4 +59,3 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 ## Open Questions
 
 - **Failure states:** What the screen shows when the connection drops, the app crashes or the battery is low.
-- **Power / Lock button:** Its press and hold actions.

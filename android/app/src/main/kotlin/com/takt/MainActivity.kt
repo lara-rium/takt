@@ -2,9 +2,11 @@ package com.takt
 
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -12,14 +14,18 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Offset
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.pdf.ExperimentalPdfApi
 import androidx.pdf.PdfDocument
 import androidx.pdf.SandboxedPdfLoader
 import androidx.pdf.compose.PdfViewer
+import androidx.pdf.compose.PdfViewerState
 import androidx.pdf.compose.rememberPdfViewerState
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
   private var scrollSpeed by mutableFloatStateOf(0f)
@@ -29,47 +35,60 @@ class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
 
-    WindowCompat.getInsetsController(window, window.decorView)
-      .hide(WindowInsetsCompat.Type.systemBars())
-
-    val notes = Uri.withAppendedPath(Uri.fromFile(getExternalFilesDir(null)), "notes.pdf")
+    val _ = lifecycleScope.launch { runSlideKeyboard() }
 
     setContent {
-      val document by
-        produceState<PdfDocument?>(null) {
-          SandboxedPdfLoader(this@MainActivity).openDocument(notes).use { loaded ->
-            value = loaded
-            awaitCancellation()
-          }
-        }
+      val document by loadNotes()
 
       val viewerState = rememberPdfViewerState()
-      LaunchedEffect(scrollSpeed) {
-        var previousFrame = withFrameNanos { it }
-
-        while (scrollSpeed != 0f) {
-          val frame = withFrameNanos { it }
-          val distance = scrollSpeed * (frame - previousFrame) / NANOSECONDS_PER_SECOND
-
-          viewerState.zoomScroll {
-            val _ = scrollBy(Offset(x = 0f, y = distance))
-          }
-          previousFrame = frame
-        }
-      }
+      LaunchedEffect(scrollSpeed) { scrollWhileHeld(viewerState) }
 
       PdfViewer(document, viewerState)
     }
   }
 
-  override fun onStart() {
-    super.onStart()
-    slideKeyboard.start()
+  private suspend fun runSlideKeyboard() {
+    lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+      while (!slideKeyboard.isBluetoothOn) delay(POLL_MILLISECONDS)
+
+      slideKeyboard.start()
+      try {
+        awaitCancellation()
+      } finally {
+        slideKeyboard.stop()
+      }
+    }
   }
 
-  override fun onStop() {
-    slideKeyboard.stop()
-    super.onStop()
+  @Composable
+  @OptIn(ExperimentalPdfApi::class)
+  private fun loadNotes() =
+    produceState<PdfDocument?>(null) {
+      while (Environment.getExternalStorageState() != Environment.MEDIA_MOUNTED) {
+        delay(POLL_MILLISECONDS)
+      }
+
+      val notes = Uri.withAppendedPath(Uri.fromFile(getExternalFilesDir(null)), "notes.pdf")
+
+      SandboxedPdfLoader(this@MainActivity).openDocument(notes).use { loaded ->
+        value = loaded
+        awaitCancellation()
+      }
+    }
+
+  @OptIn(ExperimentalPdfApi::class)
+  private suspend fun scrollWhileHeld(viewerState: PdfViewerState) {
+    var previousFrame = withFrameNanos { it }
+
+    while (scrollSpeed != 0f) {
+      val frame = withFrameNanos { it }
+      val distance = scrollSpeed * (frame - previousFrame) / NANOSECONDS_PER_SECOND
+
+      viewerState.zoomScroll {
+        val _ = scrollBy(Offset(x = 0f, y = distance))
+      }
+      previousFrame = frame
+    }
   }
 
   override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
@@ -99,6 +118,7 @@ class MainActivity : ComponentActivity() {
   private companion object {
     const val HOLD_SCROLL_SPEED = 512f
     const val NANOSECONDS_PER_SECOND = 1_000_000_000f
+    const val POLL_MILLISECONDS = 1_000L
 
     val SLIDE_KEYS =
       mapOf(

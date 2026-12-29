@@ -15,6 +15,9 @@ class SlideKeyboard(private val context: Context) :
   private val adapter = context.getSystemService(BluetoothManager::class.java).adapter
   private var hidDevice: BluetoothHidDevice? = null
 
+  val isBluetoothOn
+    get() = adapter.isEnabled
+
   fun start() {
     logIfFailed(
       adapter.getProfileProxy(context, this, BluetoothProfile.HID_DEVICE),
@@ -55,9 +58,7 @@ class SlideKeyboard(private val context: Context) :
     }
   }
 
-  override fun onServiceDisconnected(profile: Int) {
-    hidDevice = null
-  }
+  override fun onServiceDisconnected(profile: Int) = Unit
 
   override fun onAppStatusChanged(pluggedDevice: BluetoothDevice?, registered: Boolean) {
     if (!registered) return
