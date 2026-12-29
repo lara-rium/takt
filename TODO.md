@@ -4,14 +4,6 @@ Three lists, worked through in this order. Delete a task once its check passes o
 
 ## Before the prototype
 
-### Test crashes and freezes
-
-1. Freeze takt: `adb shell kill -STOP` on its process, then press a button.
-2. Crash the system process: `adb shell su -c 'killall system_server'`
-3. Crash the kernel: `adb shell su -c 'echo c > /proc/sysrq-trigger'`
-
-**Check:** Only the logo and takt ever show.
-
 ### Test what a laptop sees over USB
 
 With USB debugging off, plug the tablet into a laptop.
