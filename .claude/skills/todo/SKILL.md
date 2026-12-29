@@ -9,12 +9,6 @@ Three lists, worked through in this order. Delete a task once its check passes o
 
 ## Before the prototype
 
-### Remove Settings
-
-Do this after the pairing dialog is replaced. Hide `/product/priv-app/MtkSettings` in the debloat module.
-
-**Check:** A cold boot goes from the logo straight to takt, and pairing still works.
-
 ### Hide the low battery warnings
 
 Android shows a notification or dialog at 15% and 5%.
