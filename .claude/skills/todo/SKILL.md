@@ -9,12 +9,6 @@ Three lists, worked through in this order. Delete a task once its check passes o
 
 ## Before the prototype
 
-### Hide the low battery warnings
-
-Android shows a notification or dialog at 15% and 5%.
-
-**Check:** Fake the level with `adb shell dumpsys battery set level 4`, with `unplug` before it. Nothing shows. Undo with `dumpsys battery reset`.
-
 ### Hide the "Shutting down" spinner
 
 **Check:** `adb shell reboot -p` goes from takt to black with no Android dialog.
