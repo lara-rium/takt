@@ -4,10 +4,6 @@ Three lists, worked through in this order. Delete a task once its check passes o
 
 ## Before the prototype
 
-### Hide the "Shutting down" spinner
-
-**Check:** `adb shell reboot -p` goes from takt to black with no Android dialog.
-
 ### Remove the boot menus
 
 Power and volume up opens a boot menu or recovery. Find which key opens the "Select Boot Mode" text menu and patch the text out of `lk`, as was done for the Orange State warning.
