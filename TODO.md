@@ -4,12 +4,6 @@ Three lists, worked through in this order. Delete a task once its check passes o
 
 ## Before the prototype
 
-### Try holding volume down during boot
-
-For Lara. `safe_boot_disallowed=1` should block Android's safe mode. The same hold also makes Magisk turn all modules off, so turn them on again afterwards.
-
-**Check:** The screen never says "Safe mode".
-
 ### Test crashes and freezes
 
 1. Freeze takt: `adb shell kill -STOP` on its process, then press a button.
@@ -139,17 +133,11 @@ Hide `/product/priv-app/MtkSystemUI` in the debloat module, set `config_enableWa
 
 ### Disable Magisk safe mode
 
-Holding volume down for 3 seconds during boot, or booting after two failed boots in a row, makes Magisk turn off all modules. They stay off on later boots, so Android becomes visible again. Magisk has no setting for this.
+Booting after two failed boots in a row, makes Magisk turn off all modules. They stay off on later boots, so Android becomes visible again. Magisk has no setting for this.
 
-1. Finish all other testing first. Safe mode is what recovers the tablet from a broken module.
-2. Build Magisk from the source of the installed version, with these removed from the safe mode check in `native/src/core/bootstages.rs`:
-   - `boot_cnt >= 2`
-   - `check_key_combo()`
-3. Patch the stock boot image with that build and flash it.
+Finish all other testing first. Safe mode is what recovers the tablet from a broken module.
 
-**Check:** Hold volume down through a whole boot. takt starts, and all modules are still on.
-
-If Magisk is no longer on the tablet, skip this step.
+**Check:** Boot after two failed boots in a row. takt starts, and all modules are still on.
 
 ### Remove root access from ADB
 
