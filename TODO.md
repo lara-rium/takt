@@ -75,16 +75,6 @@ adb shell cmd package compile -m speed -a
 
 **Check:** A reboot shows no "Android is starting" or app optimization text.
 
-### Check that the rescue feature is off
-
-After repeated crashes, Android's rescue feature resets settings and then asks for a factory reset in recovery.
-
-```bash
-adb shell su -c 'setprop persist.sys.disable_rescue true'
-```
-
-**Check:** After a reboot, `adb shell getprop persist.sys.disable_rescue` prints `true`.
-
 ### Remove Wi-Fi
 
 In the debloat module:
@@ -106,14 +96,6 @@ Remove the touchscreen features in the debloat module.
 Hide `/product/priv-app/MtkSystemUI` in the debloat module, set `config_enableWallpaperService` to false in its framework overlay, and set `config.disable_slices=true` in its `system.prop`. The two settings must not go in earlier, because System UI crashes without the wallpaper and slice services. Do it alone, since boot may depend on it. If the tablet does not boot reliably, keep it.
 
 **Check:** Three cold boots in a row reach takt. No popup shows when USB or headphones are plugged in.
-
-### Replace recovery and fastboot
-
-1. With the tablet off, try the button combinations and write down which one opens recovery and which one opens fastboot. If none does, skip the rest.
-2. Hide the `flash_recovery` service first. It runs at every boot and can write the stock recovery back.
-3. Flash a copy of the boot image to `recovery`. mtkclient stays the way back in.
-
-**Check:** The same combinations now start takt.
 
 ### Disable Magisk safe mode
 
