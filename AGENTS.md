@@ -59,3 +59,7 @@ Only 3 hardware buttons exist, physically actuating the tablet's stock button pa
 ## Open Questions
 
 - **Failure states:** What the screen shows when the connection drops, the app crashes or the battery is low.
+
+## Todo
+
+What is left to do is in `TODO.md`. Read it only when the user mentions it, asks what is left or what to do next, adds a task for later, or prepares a tablet for real use. Otherwise, do not read it.

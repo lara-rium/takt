@@ -1,8 +1,3 @@
----
-name: todo
-description: What is left to do on takt, split into before the prototype, after the prototype, and production. Use when asked what is left or what to do next, when adding a task for later, or when preparing a tablet for real use.
----
-
 # Todo
 
 Three lists, worked through in this order. Delete a task once its check passes on the tablet.
